@@ -1,11 +1,17 @@
 ---
 name: mechanical-dfm
-description: Select and apply a manufacturing route before designing or editing a custom mechanical part. Use for new parts, process changes, DFM redesigns, and fabrication handoff of custom CAD. Routes supported processes to specialist DFM skills and tracks evidence against the exported revision.
+description: Select and apply manufacturing and assembly methods before designing or editing custom mechanical CAD. Use for new parts, process or assembly changes, DFM redesigns, and fabrication handoff. Routes to the relevant manufacturing and assembly skills and tracks evidence against the exported revision.
 ---
 
 # Mechanical DFM
 
 Use the manufacturing operation to determine the construction of the part. Apply this workflow before CAD, as critical geometry is built, and at fabrication handoff.
+
+## Establish the assembly
+
+Before choosing detailed geometry, load [Design for Assembly](../dfm-assembly/SKILL.md) when a new or changed design affects how a part or assembly is located, inserted, fastened, inspected, or removed. This applies to a custom part that interfaces with an existing assembly as well as a new assembly. Plan the critical sequence, access, and fit alongside the relevant process specialists. Reopen both decisions when an assembly fix changes a fabrication constraint or a process change affects the assembly.
+
+For an assembly or system design that uses standard or purchased components, load [Standard Parts](../dfm-standard-parts/SKILL.md) before laying out its mating geometry. Source the CAD for the selected parts, or record a verified dimension-based fallback where a usable exact-match CAD asset cannot be obtained. Keep the sourced part and its interface evidence tied to each occurrence through export.
 
 ## Select the route
 
@@ -29,6 +35,8 @@ Record a brief manufacturing plan using the [part record](references/part-record
 
 Inspect the actual resulting shape after Booleans and edits affecting roots, openings, thickness, or interfaces. Verify combined geometry as well as individual features. Section around potential thin ligaments or sudden transitions. Preserve functional interfaces and access when simplifying geometry. A smooth-looking surface or a valid CAD solid leaves process questions open.
 
+When a later operation adds, removes, or rounds material near a critical feature, reopen its part-level manufacturing check as part of that CAD build. Compare the finished solid with the feature's required void, retained material, and process access. Record the affected feature and evidence on its [part record](references/part-record.md). Resolve an obstruction or an unworkable geometry before building dependent features. Verify the resulting part again on export, independently of checks that require the mating components.
+
 ## Close the review
 
-Verify the production export and its interfaces against the applicable manufacturing plan and specialist checks. Tie evidence to the revision or content hash. Distinguish required conditions from cost or yield preferences, and distinguish measured values from assumptions. Record an unverified condition when the tool cannot evaluate it or the capability is unknown. Keep fabrication handoff pending while a critical condition is unresolved. Keep physical fit and structural qualification distinct from DFM evidence.
+Verify the production export and its interfaces against the applicable manufacturing and assembly plans. Tie evidence to the revision or content hash. Distinguish required conditions from cost or yield preferences, and distinguish measured values from assumptions. Record an unverified condition when the tool cannot evaluate it or the capability is unknown. Keep fabrication handoff pending while a critical condition is unresolved. Keep physical fit and structural qualification distinct from DFM evidence.
